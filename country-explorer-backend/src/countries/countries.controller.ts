@@ -9,7 +9,8 @@ export class CountriesController {
   async findAll(
     @Query('region') region?: string,
     @Query('sort') sort?: string,
+    @Query('name') name?: string,
   ) {
-    return this.countriesService.findAll({ region, sort });
+    return this.countriesService.findAll({ region, sort, name, });
   }
 }
