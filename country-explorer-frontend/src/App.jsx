@@ -188,17 +188,37 @@ function App() {
                 e.currentTarget.style.borderColor = '#111827';
               }}
             >
-              <img
-                src={c.flag}
-                alt={`Flag of ${c.name}`}
-                style={{
-                  width: '100%',
-                  borderRadius: '8px',
-                  marginBottom: '0.75rem',
-                  height: '140px',
-                  objectFit: 'cover',
-                }}
-              />
+              {c.flag ? (
+                <img
+                  src={c.flag}
+                  alt={`Flag of ${c.name}`}
+                  style={{
+                    width: '100%',
+                    borderRadius: '8px',
+                    marginBottom: '0.75rem',
+                    height: '140px',
+                    objectFit: 'cover',
+                  }}
+                />
+              ) : (
+                <div
+                  role="img"
+                  aria-label={`No flag available for ${c.name}`}
+                  style={{
+                    width: '100%',
+                    borderRadius: '8px',
+                    marginBottom: '0.75rem',
+                    height: '140px',
+                    display: 'grid',
+                    placeItems: 'center',
+                    background: '#111827',
+                    color: '#6b7280',
+                    fontSize: '0.85rem',
+                  }}
+                >
+                  No flag available
+                </div>
+              )}
               <h2
                 style={{
                   fontSize: '1.05rem',

@@ -109,3 +109,17 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* La app tiene un diseño oscuro fijo. Sin esto, con el tema claro del sistema
+   los títulos quedaban casi negros sobre el fondo oscuro y los costados en blanco. */
+:root {
+  color-scheme: dark;
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --bg: #020617;
+  --border: transparent;
+}
+
+#root {
+  width: 100%;
+}

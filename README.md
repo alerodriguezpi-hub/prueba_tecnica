@@ -8,7 +8,7 @@ El objetivo fue construir una aplicación llamada "Country Explorer" que permiti
 
 Se desarrolló una solución compuesta por dos partes: 
 
-- Backend en NestJS que consume la API pública REST Countries. 
+- Backend en NestJS que consume la API pública REST Countries (versión 5). 
 - Endpoint propio `/countries` con soporte para:
   - búsqueda por nombre,
   - filtro por región,
@@ -55,13 +55,20 @@ Características implementadas en el frontend:
 
 ### 2. Ejecutar el backend
 
-Entrar a la carpeta del backend y ejecutar los siguientes comandos:
+El backend usa la **versión 5 de REST Countries**, que exige una clave. Las versiones 1 a 4 fueron dadas de baja y ya no devuelven datos.
+
+1. Crear una clave gratuita en https://restcountries.com/sign-up (el plan gratuito da 1.000 consultas al mes).
+2. Copiar `country-explorer-backend/.env.example` como `country-explorer-backend/.env` y pegar la clave en `REST_COUNTRIES_API_KEY`. El archivo `.env` no se sube a GitHub.
+
+Luego, entrar a la carpeta del backend y ejecutar los siguientes comandos:
 
 ```bash
 cd country-explorer-backend
 npm install
 npm run start:dev
 ```
+
+El backend guarda la lista de países en memoria durante 24 horas. Así, los filtros y los ordenamientos no gastan consultas de la API: cargar los 250 países cuesta 3 consultas al día.
 
 El backend suele quedar disponible en:
 
